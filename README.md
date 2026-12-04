@@ -97,6 +97,7 @@ SVG 與 GIF 會自動略過。多尺寸 `srcset` 沒有 build 期機制，需要
 
 ## 部署注意
 
+- **GitHub Pages**：push 到 `main` 會由 `.github/workflows/pages.yml` 執行 `npm ci && npm run build`，只上傳網站檔案（`*.html`、圖示、`css/`、`js/`、`images/`、`fonts/`）並部署到 <https://digipack-production.github.io/Demo-NMTL/>。新增根目錄的對外檔案時，記得同步加進 workflow 的複製清單。
 - 正式站 nginx 對 `.css` / `.js` 設定 `Cache-Control: public, max-age=31536000, immutable`。**只要 `src/tailwind.css` 或 `css/`、`js/` 有異動，發布前務必更新所有頁面中這些引用的 `?v=` 版本號**，格式為 `YYYYMMDD-NN`，同一天多次發布時 `NN` 遞增。沒更新時 LINE、Facebook 等 in-app 瀏覽器會持續拿到舊檔。
 - 發布內容為建置後的整個專案根目錄（不含 `node_modules`、`src/`、`scripts/`、`_dev/`），記得先 `npm run build`。
 - `index.html` 與 `js/` 原樣提供給瀏覽器，每一行都等同公開。未公布的內容不要放進前端檔案，即使加了 `hidden` 也一樣。

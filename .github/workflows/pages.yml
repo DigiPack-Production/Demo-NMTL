@@ -1,0 +1,56 @@
+# 部署 GitHub Pages：css/style.css 是建置產物、不在版控內，必須在 CI 建置後再發布，
+# 因此不採「從分支直接發布」，改由此 workflow 建置並只上傳對外公開的檔案。
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同時只跑一個部署；不取消進行中的部署，避免發布到一半被中斷
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # 只發布網站本身；src/、scripts/、文件與 AI 設定檔不放上站
+      - name: 組出發布檔案
+        run: |
+          mkdir -p _site
+          cp -r *.html favicon.ico favicon.svg apple-touch-icon.png css js images fonts _site/
+          find _site -name '*.md' -delete
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
