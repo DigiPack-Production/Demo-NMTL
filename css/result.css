@@ -1,0 +1,84 @@
+/* 臺灣文學知識平台：頁面專用樣式（原內嵌於 result.html；CSP 的 style-src 不允許內嵌 <style>） */
+.ttl{font-weight:300;font-size:clamp(30px,3.4vw,48px);line-height:1.25;letter-spacing:.02em}
+.sub-ttl{font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.3;letter-spacing:.02em}
+
+/* ---------------- 頁頭：書目與這次的提問 ---------------- */
+.rhead{padding:clamp(32px,4vw,52px) 0 clamp(40px,5vw,64px);background:radial-gradient(ellipse 55% 80% at 0% 30%,rgba(198,224,156,.95) 0%,rgba(255,255,255,0) 72%),#fff}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);margin-bottom:clamp(20px,3vw,36px)}
+.crumb a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.book{display:grid;grid-template-columns:1fr;gap:24px;align-items:end}
+@media (min-width:768px){.book{grid-template-columns:200px minmax(0,1fr) 300px;gap:clamp(24px,3vw,48px)}}
+.book__cv img{width:min(200px,46vw);filter:drop-shadow(6px 10px 12px rgba(0,0,0,.3))}
+.book__kick{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.book h1{margin:6px 0 4px}
+.book .by{font-size:15px;color:var(--ink-2)}
+.book .desc{font-size:15.5px;line-height:1.85;margin-top:14px;max-width:34em}
+.book .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.book .tags .chip{background:transparent}
+.book__side{display:grid;gap:12px}
+.book__side .pill{justify-self:start;height:34px;font-size:12.5px}
+.swap{display:grid;gap:6px;font-size:12.5px;color:var(--muted)}
+.swap select{font:inherit;font-size:14px;color:var(--ink);height:42px;border:1px solid var(--ink);border-radius:6px;padding:0 12px;background:#fff}
+
+/* ---------------- 主體：提問方式｜回答｜來源 ---------------- */
+.rmain{padding:clamp(40px,5vw,72px) 0}
+.rgrid{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:1100px){.rgrid{grid-template-columns:190px minmax(0,1fr) 300px;gap:30px;align-items:start}.rgrid > aside{position:sticky;top:calc(var(--nav-h) + 24px)}}
+.qside .lb,.sside .lb{font-size:12.5px;color:#7A7A7A;margin-bottom:8px}
+.qlist{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.qlist button{background:var(--soft);font-size:13px;color:#4A4A4A;padding:7px 10px;line-height:1.45;text-align:left;transition:background .2s,color .2s}
+.qlist button:hover{background:#e4e4e4}
+.qlist button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.qside .note{margin-top:18px;font-size:12.5px}
+@media (max-width:1099px){.qlist{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.qlist button{flex:none;white-space:nowrap;border-radius:6px}}
+.panel{border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px}
+.panel .lvl{display:inline-block;border:1px solid var(--muted);border-radius:6px;padding:1px 8px;font-size:11px;color:var(--muted)}
+.panel h4{font-size:16px;font-weight:500;margin:8px 0 2px;line-height:1.45}
+.panel .m{font-size:12.5px;color:var(--muted)}
+.panel .ex{margin:14px 0 12px;background:var(--paper-2);border:1px dashed #c9c9c9;border-radius:6px;padding:14px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.panel .ex b{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-bottom:4px}
+.panel .btn{height:38px;font-size:13.5px;width:100%}
+.panel + .note{margin-top:12px;font-size:12.5px}
+.rel{margin-top:22px}
+.rel__row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rel__row a{font-size:12px;line-height:1.4;color:var(--ink)}
+.rel__row img{width:100%;aspect-ratio:2/3;object-fit:cover;margin-bottom:6px;filter:drop-shadow(2px 4px 5px rgba(0,0,0,.3));transition:transform .3s}
+.rel__row a:hover img{transform:translateY(-3px)}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ---------------- 轉成教案 ---------------- */
+.rplan{padding:clamp(56px,6vw,96px) 0;background:radial-gradient(ellipse 45% 60% at 100% 40%,rgba(198,224,156,.8) 0%,rgba(255,255,255,0) 72%),var(--paper-2)}
+.rplan__head{display:grid;gap:10px;margin-bottom:28px}
+@media (min-width:1024px){.rplan__head{grid-template-columns:minmax(0,1fr) 360px;align-items:end}}
+.rplan__head p{font-size:14.5px;color:var(--ink-2)}
+.pgrid{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:1024px){.pgrid{grid-template-columns:300px minmax(0,1fr);gap:30px;align-items:start}.pgrid > form{position:sticky;top:calc(var(--nav-h) + 24px)}}
+.pform{background:#fff;border:1px solid var(--ink);border-radius:8px;padding:20px;display:grid;gap:18px}
+.pform fieldset{border:0;display:grid;gap:8px}
+.pform legend{font-size:13px;color:var(--muted);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;height:38px;border-radius:35px;background:var(--soft);font-size:13px;transition:background .2s,color .2s}
+.seg input:checked + span{background:var(--ink);color:#fff}
+.seg input:focus-visible + span{outline:3px solid var(--ink);outline-offset:2px}
+.pform .fixed{display:flex;flex-wrap:wrap;gap:6px}
+.pform .btn{width:100%}
+.plan{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,28px);position:relative;transition:opacity .35s}
+.plan.loading{opacity:.35}
+.plan h3{font-size:clamp(19px,1.8vw,24px);font-weight:500;line-height:1.35}
+.plan .sub{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.opts .chip b{font-weight:400;color:var(--muted);margin-right:2px}
+.prow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
+.prow em{font-style:normal;font-size:12.5px;color:var(--muted);padding-top:3px}
+.prow strong{display:block;font-weight:500;font-size:13.5px;color:var(--ink-2);margin-bottom:2px}
+.prow[contenteditable="true"],.prow [contenteditable="true"]{outline:1px dashed var(--muted);outline-offset:4px;border-radius:4px}
+@media (max-width:640px){.prow{grid-template-columns:1fr auto;gap:4px 10px}.prow em{grid-column:1/-1}}
+.plan__acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.plan__acts .btn{height:42px;font-size:14px}
+.plan + .note{margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.cta{padding:clamp(48px,6vw,80px) 0;text-align:center}
+.cta .ttl{margin-bottom:18px}
+.cta p{font-size:14.5px;color:var(--ink-2);margin-bottom:20px}

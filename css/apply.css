@@ -1,0 +1,4 @@
+/* 申請教師帳號：頁面專用樣式（原內嵌於 apply.html；CSP 的 style-src 不允許內嵌 <style>） */
+.stp{display:none}
+.stp.on{display:block}
+.stp:focus{outline:none}

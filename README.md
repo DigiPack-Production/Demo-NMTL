@@ -50,15 +50,32 @@ SVG 與 GIF 會自動略過。多尺寸 `srcset` 沒有 build 期機制，需要
 
 ```
 .
-├── index.html              # 唯一頁面，含 CSP、meta、字型與資源引用
-├── src/tailwind.css        # Tailwind 進入點與 @theme token（唯一的樣式原始碼）
-├── css/style.css           # 建置產物，不進版控
+├── index.html              # 首頁，含 CSP、meta、字型與資源引用
+├── result.html             # 結果頁原型
+├── login.html / apply.html / app.html   # 登入、申請、工作台原型
+├── src/tailwind.css        # Tailwind 進入點與 @theme token
+├── css/
+│   ├── style.css           # Tailwind 建置產物，不進版控
+│   ├── site.css            # 原型共用樣式（所有頁面）
+│   ├── flow.css            # 登入／申請／工作台共用樣式
+│   ├── home.css / result.css / app.css / apply.css   # 各頁專用樣式
+│   └── utils.css           # 版面微調 utility（取代 CSP 禁止的 inline style）
 ├── js/
-│   ├── main.js             # 頁面互動（目前為回到頂部按鈕）
-│   └── ga.js               # GA4 初始化，預設以註解停用
-├── images/icon/            # SVG 圖示
+│   ├── main.js             # 回到頂部按鈕
+│   ├── ga.js               # GA4 初始化，預設以註解停用
+│   ├── site.js             # 原型共用互動
+│   ├── demo-data.js        # 示範書目與回答資料
+│   └── home.js / result.js / app.js / apply.js / login.js   # 各頁互動
+├── images/
+│   ├── icon/               # SVG 圖示
+│   ├── books/  hero/       # 書封（書架、主視覺跑馬燈）
+│   ├── themes/             # 主題插畫
+│   ├── figma/              # 設計稿匯出的裝飾圖形
+│   └── brand/              # 館徽
+├── fonts/                  # 自架字型（ZevHeiTC）
+├── _dev/                   # 本機截圖與比對頁，已排除版控、不部署
 ├── scripts/optimize-image.js
-├── favicon.ico
+├── favicon.ico / favicon.svg / apple-touch-icon.png   # 分頁與主畫面圖示（臺灣島剪影）
 ├── CLAUDE.md               # 給 Claude Code 的專案指引
 ├── AGENTS.md               # 給 Codex 的專案指引
 └── .claude/
@@ -73,15 +90,15 @@ SVG 與 GIF 會自動略過。多尺寸 `srcset` 沒有 build 期機制，需要
 1. **頁面資訊**：填寫 `index.html` 的 `<title>`、`description`、`author` 與 `og:*` 系列 meta。
 2. **品牌色**：在 `src/tailwind.css` 的 `@theme` 調整 `--color-brand-orange` 或新增語意色 token，並在註解標明驗證過的對比情境。不要直接在 HTML 寫死色碼。
 3. **字型**：預設載入 Noto Sans TC，需更換時同步修改 `<link>` 與 `@theme` 的 `--font-sans`。
-4. **favicon**：更換 `favicon.ico`。
+4. **favicon**：更換 `favicon.ico`（16／32／48）、`favicon.svg` 與 `apple-touch-icon.png`（180×180、不透明），三者圖形一致。
 5. **GA4**：`js/ga.js` 的 `G-XXXXXXXXXX` 換成正式評估 ID，`index.html` 的 `gtag/js?id=` 也填入同一個 ID，再解除兩行 `<script>` 的註解。
-6. **CSP**：新增第三方腳本、字型、圖片或 API 來源時，同步更新 `index.html` 的 `Content-Security-Policy`。
-7. **快取版本號**：發布前將 `css/style.css`、`js/ga.js`、`js/main.js` 的 `?v=YYYYMMDD-NN` 更新為當日日期與流水號，詳見下方部署注意。
+6. **CSP**：新增第三方腳本、字型、圖片或 API 來源時，同步更新所有頁面（`*.html`）的 `Content-Security-Policy`。
+7. **快取版本號**：發布前將各頁面引用 `css/`、`js/` 檔案的 `?v=YYYYMMDD-NN` 更新為當日日期與流水號，詳見下方部署注意。
 
 ## 部署注意
 
-- 正式站 nginx 對 `.css` / `.js` 設定 `Cache-Control: public, max-age=31536000, immutable`。**只要 `src/tailwind.css`、`css/style.css` 或 `js/` 有異動，發布前務必更新 `index.html` 三處 `?v=` 版本號**，格式為 `YYYYMMDD-NN`，同一天多次發布時 `NN` 遞增。沒更新時 LINE、Facebook 等 in-app 瀏覽器會持續拿到舊檔。
-- 發布內容為建置後的整個專案根目錄（不含 `node_modules`、`src/`、`scripts/`），記得先 `npm run build`。
+- 正式站 nginx 對 `.css` / `.js` 設定 `Cache-Control: public, max-age=31536000, immutable`。**只要 `src/tailwind.css` 或 `css/`、`js/` 有異動，發布前務必更新所有頁面中這些引用的 `?v=` 版本號**，格式為 `YYYYMMDD-NN`，同一天多次發布時 `NN` 遞增。沒更新時 LINE、Facebook 等 in-app 瀏覽器會持續拿到舊檔。
+- 發布內容為建置後的整個專案根目錄（不含 `node_modules`、`src/`、`scripts/`、`_dev/`），記得先 `npm run build`。
 - `index.html` 與 `js/` 原樣提供給瀏覽器，每一行都等同公開。未公布的內容不要放進前端檔案，即使加了 `hidden` 也一樣。
 
 ## 開發慣例

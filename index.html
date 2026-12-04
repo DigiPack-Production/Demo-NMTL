@@ -1,42 +1,201 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <title>Template-Prod-HTML</title>
-  <meta name="description" content="" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <title>臺灣文學知識平台｜首頁原型 v3</title>
+  <meta name="description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 首頁介面原型：平台簡介、申請流程、選書模擬體驗" />
   <meta name="author" content="" />
-  <meta property="og:site_name" content="" />
-  <meta property="og:title" content="" />
+  <meta property="og:site_name" content="臺灣文學 AI 輔助備課知識平台" />
+  <meta property="og:title" content="臺灣文學知識平台｜首頁原型 v3" />
   <meta property="og:image" content="" />
   <meta property="og:image:alt" content="" />
-  <meta property="og:description" content="" />
+  <meta property="og:description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 首頁介面原型：平台簡介、申請流程、選書模擬體驗" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" sizes="48x48" href="./favicon.ico" />
-  <link rel="stylesheet" href="./css/style.css?v=20260101-01" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/style.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/site.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/home.css?v=20261204-01" />
 
   <!-- <script async src="https://www.googletagmanager.com/gtag/js?id="></script>
-  <script src="./js/ga.js?v=20260101-01"></script> -->
+  <script src="./js/ga.js?v=20261204-01"></script> -->
 </head>
 <body>
-  <a href="#main" class="sr-only z-60 rounded-lg bg-brand-orange px-6 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">跳至主要內容</a>
+<a class="skip" href="#main">跳到主要內容</a>
 
-  <header></header>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="臺灣文學 AI 輔助備課知識平台 首頁"><img src="./images/figma/island_ink.svg" alt=""><span><b>臺灣文學</b><small>AI輔助備課知識平台</small></span></a>
+    <nav aria-label="主導覽"><a href="#intro">平台簡介</a><a href="#start">怎麼開始</a><a href="#demo">教學應用模擬</a></nav>
+    <span class="sp"></span>
+    <a class="login" href="#start">教師登入/註冊</a>
+  </div>
+</header>
 
-  <main id="main" class="h-[300dvh]"></main>
+<main id="main">
+<!-- ============================ HERO ============================ -->
+<section class="hero" aria-label="首頁主視覺：典藏書封拼貼">
+  <div class="stage" id="stage">
+    <div class="art" id="art" aria-hidden="true">
+      <img class="a-island" src="./images/figma/island.svg" alt="">
+      <img class="a-stars a-stars--1" src="./images/figma/frame26.svg" alt="">
+      <img class="a-stars a-stars--2" src="./images/figma/frame26.svg" alt="">
+      <img class="a-tw" src="./images/figma/taiwan_text_ink.svg" alt="">
+      <div class="a-sun" id="rays"><img class="a-ell" src="./images/figma/ellipse_ink.svg" alt=""><img class="a-sq" src="./images/figma/frame25.svg" alt=""></div>
+      <div class="a-taiwan">TAIWAN</div>
+      <div class="marquee" id="marquee"><div class="strip" id="strip"></div></div>
+    </div>
+    <img class="stage__logo" src="./images/brand/img_logo_nmtl_bk.png" alt="國立臺灣文學館">
+  </div>
+</section>
+<div class="hover-tag" id="hoverTag"><b id="hoverTitle"></b><span id="hoverMeta"></span></div>
 
-  <footer></footer>
+<!-- ============================ 01 平台簡介＋怎麼開始 ============================ -->
+<section class="intro" id="intro" aria-labelledby="introTitle">
+  <img class="deco-island" src="./images/figma/island_ink.svg" alt="">
+  <div class="wrap">
+    <div class="intro__in">
+      <h2 class="ttl" id="introTitle">臺灣文學的AI備課助手</h2>
+      <div class="box">
+        <h3>申請期間，提供老師們使用館藏資源</h3>
+        <div class="who"><span class="pill">國中老師</span><span class="pill">高中老師</span><span class="pill">大專院校教師</span></div>
+      </div>
+      <div class="box">
+        <h3>使用步驟</h3>
+        <p class="steps-desc">選學制、節數與課綱議題，平台結合 AI 輔助讀取館藏，把探索的教材文本整理成可以編修的教案架構，並匯出 Word 或 PDF。</p>
+        <div class="stack" id="stack">
+          <div class="scard"><span class="n">1</span>申請帳號</div>
+          <div class="scard"><span class="n">2</span>找教材、理解文本</div>
+          <div class="scard"><span class="n">3</span>設計課程、匯出教材 Word 檔</div>
+        </div>
+      </div>
+    </div>
 
-  <button id="go-top" class="fixed bottom-4 sm:bottom-8 right-2 sm:right-8.75 z-50 hidden h-24.5 w-17.25 cursor-pointer" aria-label="回到頂部">
-    <span class="absolute bottom-0 left-0 flex size-16 bg-brand-orange items-center justify-center rounded-full shadow-2xl transition hover:-translate-y-1">
-      <img src="./images/icon/icon-arrow-up.svg" alt="" width="24" height="24" class="size-6" />
-    </span>
-  </button>
+    <div class="start" id="start">
+      <div class="start__l">
+        <h2 class="ttl">怎麼開始？</h2>
+        <a class="btn btn--sun" href="./apply.html">馬上申請帳號</a>
+        <p class="meta">限國中、高中與大專院校教師申請。</p>
+      </div>
+      <ol class="steps4">
+        <li><span class="c">1</span><h4>申請帳號</h4><p>線上填寫學校、任教科目和預計授課的時間，並閱讀平台使用約定。</p></li>
+        <li><span class="c">2</span><h4>館方審核</h4><p>國立臺灣文學館確認教師身分後啟用帳號，結果會寄到你的信箱，約〔N〕個工作天。</p></li>
+        <li><span class="c">3</span><h4>使用期間自由使用</h4><p>依課程需要開放 4 到 8 週。期間可以自由提問、查看出處、生成並匯出教案。到期前會寄信提醒，需要更久可以申請展延。</p></li>
+        <li><span class="c">4</span><h4>願意的話，分享回館方</h4><p>教案或學習單可上傳，逐項勾選同意的用途。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-  <script src="./js/main.js?v=20260101-01" defer></script>
+<!-- ============================ 02 精選主題＋挑本書試試 ============================ -->
+<section class="dark" id="themes" aria-labelledby="themesTitle">
+  <div class="themes">
+    <div class="themes__side">
+      <h2 class="ttl" id="themesTitle">臺灣文學<br>精選主題</h2>
+      <p>本期開放三個主題。點一個主題，下方書架只留這個主題的書；再點一次回到精選書單。</p>
+    </div>
+    <div>
+      <ol class="tlist" id="tlist"></ol>
+      <p class="tmore">鬼怪、客家、疾病書寫、原住民、影視改編、臺灣文學史等六個主題陸續開放。</p>
+    </div>
+  </div>
+
+  <div class="shelf-head" id="shelf">
+    <h2 id="shelfTitle">挑本書試試</h2>
+    <div>
+      <p>每本書都連到作家、地景與課綱議題。點一本書，下方會出現平台的示範回答。</p>
+      <p class="sel" id="shelfSel" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="shelf" id="shelfRow" role="list" aria-label="書架"></div>
+  <p class="note">書封僅為示意，正式平台依授權清冊呈現；書單由楊翠、游惠遠兩位顧問審定。</p>
+</section>
+<div class="peek" id="peek" aria-hidden="true"><img src="" alt=""></div>
+
+<!-- ============================ 03 看看 AI 輔助結果 ============================ -->
+<section class="demo" id="demo" aria-labelledby="demoTitle">
+  <div class="demo__head wrap">
+    <h2 class="ttl" id="demoTitle">看看AI輔助結果</h2>
+    <p class="note"><b>這是模擬體驗。</b>在上方書架選一本書，再從左邊選一種提問方式，就能看到平台回答的樣子。內容為固定示範資料，正式平台會依館藏與授權資料即時生成。</p>
+  </div>
+  <div class="demo__grid">
+    <aside class="qside" aria-label="提問設定">
+      <div class="lb">目前的書</div>
+      <div class="cur" id="cur"></div>
+      <div class="lb">建議提問方式</div>
+      <div class="qlist" id="qlist" role="group" aria-label="建議提問方式"></div>
+    </aside>
+    <div>
+      <article class="answer" id="answer" aria-live="polite" aria-label="示範回答"></article>
+      <div class="demo__after">
+        <div class="note"><b>怎麼看這張回答</b>
+          <ol>
+            <li>米金色畫線是引用館藏或授權資料的句子，滑過或點一下會對應到下方的來源卡。</li>
+            <li>上半段只整理館藏與研究資料；教學活動建議另外標示為 AI 產生，不混在一起。</li>
+            <li>來源卡標示授權等級：L1 可查全文，L2 只提供授權節錄、限核准教師。查不到資料時會直接說沒有。</li>
+          </ol>
+        </div>
+        <div class="acts"><a class="btn btn--ink" id="toResult" href="./result.html">看完整結果頁 →</a><a class="btn btn--line" id="toPlan" href="./result.html#plan">直接轉成教案</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="big">臺灣文學<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M23.68 0h.64l.4 11.1a12 12 0 0 0 12 12.16L48 23.68v.64l-11.27.42a12 12 0 0 0-12 12.16L24.32 48h-.64l-.4-11.1a12 12 0 0 0-12-12.16L0 24.32v-.64l11.27-.42a12 12 0 0 0 12-12.16z"/></svg>知識平台</div>
+      <p>國立臺灣文學館<br>70041 臺南市中西區中正路 1 號</p>
+      <p class="fine">回答只檢索館藏與授權資料並標示出處；生成內容一律標示由 AI 產生；資料存放於臺灣，授權作品不用於外部模型訓練。</p>
+      <img class="logo" src="./images/brand/img_logo_nmtl_bk.png" alt="國立臺灣文學館 館徽">
+    </div>
+    <div><h5>平台</h5><a href="#themes">精選主題</a><a href="#demo">知識探索</a><a href="./result.html#plan">教學應用</a><a href="./apply.html">教師帳號申請</a></div>
+    <div><h5>說明</h5><a href="#demo">AI 使用說明</a><a href="#top">隱私權與資安政策</a><a href="#top">無障礙聲明</a><a href="#top">問題回饋</a></div>
+    <div class="legal"><span>© 國立臺灣文學館｜介面示意原型，內容以實際建置為準</span><button class="motion-btn" type="button" data-motion-toggle aria-pressed="false"><i></i><span>動態效果：開啟</span></button><span>建議使用 Edge、Chrome、Firefox、Safari 最新版本瀏覽</span></div>
+  </div>
+</footer>
+
+<button id="go-top" class="fixed bottom-4 sm:bottom-8 right-2 sm:right-8.75 z-50 hidden max-lg:hidden h-24.5 w-17.25 cursor-pointer" aria-label="回到頂部">
+  <span class="absolute bottom-0 left-0 flex size-16 bg-ink items-center justify-center rounded-full shadow-2xl transition hover:-translate-y-1">
+    <img src="./images/icon/icon-arrow-up.svg" alt="" width="24" height="24" class="size-6" />
+  </span>
+</button>
+
+<nav class="dock" aria-label="行動版導覽">
+  <span class="dock__prog" aria-hidden="true"></span>
+  <span class="dock__bub" aria-hidden="true"></span>
+  <a href="#top" class="on" aria-current="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg></span><span>首頁</span></a>
+  <a href="#intro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/></svg></span><span>簡介</span></a>
+  <a href="#start"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span>申請</span></a>
+  <a href="#themes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"/><path d="M8 8h6"/></svg></span><span>選書</span></a>
+  <a href="#demo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></span><span>模擬</span></a>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal__card">
+    <button class="modal__close" id="mClose" aria-label="關閉">&times;</button>
+    <img id="mImg" src="" alt="">
+    <div class="modal__body">
+      <div class="modal__kicker" id="mPub"></div>
+      <h2 id="mTitle"></h2>
+      <div class="by" id="mBy"></div>
+      <p id="mDesc"></p>
+      <div class="tags" id="mTags"></div>
+    </div>
+    <button class="btn btn--ink modal__go" id="mGo" type="button">用這本書試試看 →</button>
+  </div>
+</div>
+
+<script src="./js/demo-data.js?v=20261204-01"></script>
+<script src="./js/site.js?v=20261204-01"></script>
+<script src="./js/home.js?v=20261204-01"></script>
+<script src="./js/main.js?v=20261204-01" defer></script>
 </body>
 </html>

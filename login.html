@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <title>教師登入｜臺灣文學知識平台 原型 v3</title>
+  <meta name="description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 教師登入介面原型：以學校信箱登入或申請教師帳號" />
+  <meta name="author" content="" />
+  <meta property="og:site_name" content="臺灣文學 AI 輔助備課知識平台" />
+  <meta property="og:title" content="教師登入｜臺灣文學知識平台 原型 v3" />
+  <meta property="og:image" content="" />
+  <meta property="og:image:alt" content="" />
+  <meta property="og:description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 教師登入介面原型：以學校信箱登入或申請教師帳號" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/flow.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/utils.css?v=20261204-01" />
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="臺灣文學 AI 輔助備課知識平台 首頁"><img src="./images/figma/island_ink.svg" alt=""><span><b>臺灣文學</b><small>AI輔助備課知識平台</small></span></a>
+    <nav aria-label="主導覽"><a href="./index.html#intro">平台簡介</a><a href="./index.html#start">怎麼開始</a><a href="./index.html#demo">教學應用模擬</a></nav>
+    <span class="sp"></span>
+    <a class="login" href="./login.html">教師登入/註冊</a>
+  </div>
+</header>
+
+<main id="main" class="pg">
+  <div class="wrap two">
+    <aside>
+      <h1 class="h1">教師登入</h1>
+      <p class="lead">帳號經國立臺灣文學館審核啟用後，就能用學校信箱登入，自由提問、查看出處、生成教案。</p>
+      <div class="note u-mt-22">這是介面原型。輸入的資料只存在這台電腦的瀏覽器，不會傳到任何伺服器；請不要輸入真實密碼。</div>
+    </aside>
+
+    <div class="stack">
+      <form class="card card--ink form" id="loginForm" novalidate>
+        <h3>用學校信箱登入</h3>
+        <div class="fl" id="fEmail"><label for="em">電子信箱</label><div><input class="in" id="em" type="email" autocomplete="off" placeholder="例如 name@school.edu.tw"><p class="err">請輸入電子信箱。</p></div></div>
+        <div class="fl" id="fPw"><label for="pw">密碼</label><div><input class="in" id="pw" type="password" autocomplete="off" placeholder="原型不檢查密碼"><p class="err">請輸入密碼。</p><p class="hint"><button type="button" class="link" id="forgot">忘記密碼</button></p></div></div>
+        <div id="loginMsg" class="note" hidden></div>
+        <div class="acts u-mt-4"><button class="btn btn--ink" type="submit">登入</button></div>
+      </form>
+
+      <div class="card">
+        <h3>還沒有帳號？ <small>國中、高中與大專院校教師可申請</small></h3>
+        <ol class="terms u-mb-18">
+          <li><span><b>線上申請</b>：填學校、任教科目和預計授課期間，閱讀使用約定。</span></li>
+          <li><span><b>館方審核</b>：確認教師身分後啟用，約〔N〕個工作天。</span></li>
+          <li><span><b>使用 4 到 8 週</b>：依課程需要開放，到期前可申請展延。</span></li>
+        </ol>
+        <a class="btn btn--ink" href="./apply.html">申請教師帳號　→</a>
+      </div>
+
+      <div class="proto">
+        <span class="k">原型體驗捷徑</span>
+        <p>不想填申請表的話，可以直接用示範帳號（陳〇〇老師，高中國語文）進入登入後的畫面。</p>
+        <button class="btn btn--ghost" type="button" id="demoBtn">以示範帳號體驗</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="./js/demo-data.js?v=20261204-01"></script>
+<script src="./js/site.js?v=20261204-01"></script>
+<script src="./js/login.js?v=20261204-01"></script>
+</body>
+</html>

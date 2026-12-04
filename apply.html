@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <title>申請教師帳號｜臺灣文學知識平台 原型 v3</title>
+  <meta name="description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 教師帳號申請介面原型：填寫資料、平台使用約定、驗證信箱" />
+  <meta name="author" content="" />
+  <meta property="og:site_name" content="臺灣文學 AI 輔助備課知識平台" />
+  <meta property="og:title" content="申請教師帳號｜臺灣文學知識平台 原型 v3" />
+  <meta property="og:image" content="" />
+  <meta property="og:image:alt" content="" />
+  <meta property="og:description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 教師帳號申請介面原型：填寫資料、平台使用約定、驗證信箱" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/flow.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/apply.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/utils.css?v=20261204-01" />
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="臺灣文學 AI 輔助備課知識平台 首頁"><img src="./images/figma/island_ink.svg" alt=""><span><b>臺灣文學</b><small>AI輔助備課知識平台</small></span></a>
+    <nav aria-label="主導覽"><a href="./index.html#intro">平台簡介</a><a href="./index.html#start" class="on">怎麼開始</a><a href="./index.html#demo">教學應用模擬</a></nav>
+    <span class="sp"></span>
+    <a class="login" href="./login.html">教師登入/註冊</a>
+  </div>
+</header>
+
+<main id="main" class="pg">
+  <div class="wrap two">
+    <aside>
+      <h1 class="h1" id="aTitle">申請教師帳號</h1>
+      <p class="lead" id="aLead">給國中、高中與大專院校老師使用。館方審核通過後啟用，依課程需要開放 4 到 8 週。</p>
+      <div class="steps" id="stepper">
+        <div data-s="1"><b>1</b>填寫基本資料</div>
+        <div data-s="2"><b>2</b>閱讀使用約定</div>
+        <div data-s="3"><b>3</b>驗證信箱、送出</div>
+      </div>
+      <div class="note u-mt-24" id="aNote">審核約〔N〕個工作天。等待期間仍可瀏覽主題、書單與<a class="link" href="./index.html#demo">教學應用模擬</a>。</div>
+    </aside>
+
+    <div>
+      <!-- 1. 基本資料 -->
+      <form class="stp card card--ink locked" id="s1" data-step="1" tabindex="-1" novalidate>
+        <div class="note u-mb-22">原型：資料已預先填好，不能修改，直接按「下一步」即可。</div>
+        <div class="form">
+          <div class="fl" data-req><label for="nm">姓名</label><div><input class="in" id="nm" autocomplete="off" placeholder="真實姓名"><p class="err">請填寫姓名。</p></div></div>
+          <div class="fl" data-req><label for="em">電子信箱<em>之後用來登入</em></label><div><input class="in" id="em" type="email" autocomplete="off" placeholder="name@school.edu.tw"><p class="err">請填寫有效的電子信箱。</p><p class="hint" id="emHint">使用學校信箱（edu.tw）可加快身分確認。</p></div></div>
+          <div class="fl"><span class="lb">學制</span><div class="opt" role="radiogroup" aria-label="學制">
+            <label><input type="radio" name="lv" value="jh"><span>國中</span></label>
+            <label><input type="radio" name="lv" value="sh" checked><span>高中（含技高）</span></label>
+            <label><input type="radio" name="lv" value="uni"><span>大專院校</span></label></div></div>
+          <div class="fl" data-req><label for="sc">服務學校</label><div><input class="in" id="sc" autocomplete="off" placeholder="例如：高雄市立〇〇高級中學"><p class="err">請填寫服務學校。</p></div></div>
+          <div class="fl" data-req><label for="sj">任教科目</label><div><input class="in" id="sj" autocomplete="off" placeholder="例如：國語文"><p class="err">請填寫任教科目。</p></div></div>
+          <div class="fl"><span class="lb">教師身分確認</span><div class="rd">
+            <label><input type="radio" name="idv" value="mail" checked><span>以學校信箱確認<small id="idvHint">填寫 edu.tw 信箱時免上傳文件</small></span></label>
+            <label><input type="radio" name="idv" value="file"><span>上傳在職證明或教師證<small>PDF 或 JPG，5MB 以內（原型不會真的上傳）</small></span></label></div></div>
+          <div class="fl"><label for="st">預計授課期間<em>館方據此設定起算日</em></label><div>
+            <div class="row2"><input class="in" id="st" type="date"><select id="wk" aria-label="使用週數"><option value="4">4 週</option><option value="5">5 週</option><option value="6">6 週</option><option value="7">7 週</option><option value="8" selected>8 週</option></select></div>
+            <p class="hint" id="periodHint"></p></div></div>
+          <div class="fl"><span class="lb">想先使用的主題<em>可複選</em></span><div class="opt" id="themeOpt"></div></div>
+          <div class="fl"><label for="use">想用平台做什麼<em>選填</em></label><div><textarea id="use" placeholder="例如：高二「白色恐怖文學」選讀單元，想找適合兩節課的短篇與背景資料"></textarea></div></div>
+        </div>
+        <div class="acts"><button class="btn btn--ink" type="submit">下一步：閱讀使用約定　→</button></div>
+      </form>
+
+      <!-- 2. 使用約定 -->
+      <form class="stp card card--ink" id="s2" data-step="2" tabindex="-1" novalidate>
+        <h3>平台使用約定・五個重點</h3>
+        <ol class="terms">
+          <li><span><b>回答只來自館藏與授權作品。</b>生成內容會標示「由人工智慧生成」，引用到課堂前請點出處查證。</span></li>
+          <li><span><b>授權節錄只供教學使用。</b>標示「授權引用」的作品段落，限核准教師在課堂使用，請勿轉載或公開散布。</span></li>
+          <li><span><b>提問時請勿輸入學生個資。</b>提問紀錄會去識別後用於改善服務，不提供第三方訓練模型。</span></li>
+          <li><span><b>使用期間 4 到 8 週。</b>為控管運算資源，到期自動停止 AI 提問與教案生成，可提前申請展延。</span></li>
+          <li><span><b>成果授權到上傳時再決定。</b>到期後可上傳教學成果；要不要授權、授權哪些用途，屆時逐項由你選擇。</span></li>
+        </ol>
+        <details class="fold"><summary>展開完整條文</summary><p>第一條　目的：本平台由國立臺灣文學館建置，提供國中、高中及大專院校教師進行臺灣文學知識探索與教學應用。<br>第二條　帳號：教師帳號經本館審核通過後啟用，使用期間依本館核定。<br>第三條　內容與授權：〔完整條文以館方公告為準，原型僅示意〕</p></details>
+        <div class="note u-mt-18">這一步只確認你已閱讀並同意使用約定。<b>教學成果的授權不在這裡決定</b>，上傳成果時才會請你逐項勾選。</div>
+        <div class="rd u-mt-20">
+          <label><input type="checkbox" id="ag1" checked><span>我已閱讀並同意《平台使用約定》</span></label>
+          <label><input type="checkbox" id="ag2" checked><span>我了解成果授權將在上傳時另行選擇</span></label>
+          <label><input type="checkbox" id="ag3" checked><span class="muted">有新主題開放時通知我（選填）</span></label>
+        </div>
+        <p class="hint" id="agHint" hidden>勾選前兩項後才能繼續。</p>
+        <div class="acts"><button class="btn btn--line" type="button" data-go="1">←　上一步</button><span class="sp"></span><button class="btn btn--ink" type="submit" id="toS3">下一步：驗證信箱　→</button></div>
+      </form>
+
+      <!-- 3. 驗證信箱 -->
+      <form class="stp card card--ink" id="s3" data-step="3" tabindex="-1" novalidate>
+        <h3>驗證信箱</h3>
+        <p class="u-fs-15 u-lh-1-8">我們寄了一組 6 位數驗證碼到 <b id="mailTo"></b>，10 分鐘內有效。</p>
+        <div class="fl u-mt-18" id="fCode"><label for="code">驗證碼</label><div><input class="in code" id="code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000" value="246810" readonly><p class="err">請輸入 6 位數驗證碼。</p>
+          <p class="hint">沒收到？<button type="button" class="link" id="resend">重新寄送</button><br>原型：驗證碼已帶入。</p></div></div>
+        <div class="acts"><button class="btn btn--line" type="button" data-go="2">←　上一步</button><span class="sp"></span><button class="btn btn--ink" type="submit">送出申請</button></div>
+      </form>
+
+      <!-- 完成：審核進度＋原型捷徑 -->
+      <section class="stp stack" id="done" data-step="done" tabindex="-1" aria-labelledby="aTitle">
+        <div class="card">
+          <h3>審核進度 <small id="appNo"></small></h3>
+          <div class="tl" id="tl"></div>
+        </div>
+        <div class="proto">
+          <span class="k">原型體驗捷徑</span>
+          <p>正式平台要等館方審核通過（約〔N〕個工作天），收到啟用通知信後才能登入。原型可以略過審核，直接看帳號啟用後的工作台、知識探索與教案。</p>
+          <button class="btn btn--ink" type="button" id="goApp">直接登入體驗　→</button>
+        </div>
+        <p class="u-fs-14"><a class="link" href="./index.html">回首頁</a>　<span class="muted">｜</span>　<button type="button" class="link" id="editApp">修改申請資料</button>　<span class="muted">｜</span>　<button type="button" class="link muted" id="cancelApp">取消申請</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="./js/demo-data.js?v=20261204-01"></script>
+<script src="./js/site.js?v=20261204-01"></script>
+<script src="./js/apply.js?v=20261204-01"></script>
+</body>
+</html>

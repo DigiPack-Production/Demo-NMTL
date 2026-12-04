@@ -11,6 +11,12 @@
    * brand-orange 搭配白字約 4.8:1，可用於一般文字；反過來當文字放在白底上亦可。
    */
   --color-brand-orange: #c0501f;
+
+  /*
+   * 原型主色「墨藍」，與 css/site.css 的 --ink 同值；index.html 的回到頂部按鈕以 bg-ink 引用。
+   * 白字／白色圖示放在 ink 上約 10.5:1，一般文字與非文字元件（WCAG 1.4.11）皆可用。
+   */
+  --color-ink: #334149;
 }
 
 @layer base {

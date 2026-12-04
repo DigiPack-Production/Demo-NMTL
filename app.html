@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <title>我的工作台｜臺灣文學知識平台 原型 v3</title>
+  <meta name="description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 教師工作台介面原型：知識探索、我的教案、帳號與使用期間" />
+  <meta name="author" content="" />
+  <meta property="og:site_name" content="臺灣文學 AI 輔助備課知識平台" />
+  <meta property="og:title" content="我的工作台｜臺灣文學知識平台 原型 v3" />
+  <meta property="og:image" content="" />
+  <meta property="og:image:alt" content="" />
+  <meta property="og:description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 教師工作台介面原型：知識探索、我的教案、帳號與使用期間" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/flow.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/app.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/utils.css?v=20261204-01" />
+</head>
+<body class="app">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top app-top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="臺灣文學 AI 輔助備課知識平台 我的工作台"><img src="./images/figma/island_ink.svg" alt=""><span><b>臺灣文學</b><small>AI輔助備課知識平台</small></span></a>
+    <nav aria-label="主導覽"><a href="#home" data-v="home">我的工作台</a><a href="#explore" data-v="explore">知識探索</a><a href="#plans" data-v="plans">我的教案</a><a href="./index.html#themes">主題與書單</a></nav>
+    <span class="sp"></span>
+    <div class="who">
+      <button type="button" class="who__btn" id="whoBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="whoMenu"><span class="av" id="av">陳</span><span class="nm" id="nm"></span><svg class="car" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="who__menu" id="whoMenu" role="menu" hidden>
+        <div class="who__id"><b id="whoName"></b><small id="whoMail"></small></div>
+        <a role="menuitem" href="#account">我的帳號</a>
+        <a role="menuitem" href="#plans">我的教案</a>
+        <button role="menuitem" type="button" class="who__out" data-logout>登出</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="pg">
+<div class="wrap">
+
+  <!-- 未登入 -->
+  <section class="view gate" id="v-gate">
+    <h1 class="h1">請先登入</h1>
+    <p class="lead">這一頁是教師帳號啟用後的工作台。</p>
+    <div class="u-flex u-gap-10 u-wrap u-justify-center"><a class="btn btn--ink" href="./login.html">教師登入</a><a class="btn btn--line" href="./apply.html">申請教師帳號</a></div>
+  </section>
+
+  <!-- 我的工作台 -->
+  <section class="view" id="v-home" aria-labelledby="hi">
+    <div class="welcome note" id="welcome" hidden></div>
+    <div class="whead">
+      <div><h1 class="h1" id="hi"></h1><p class="lead" id="hiLead"></p></div>
+      <div class="card" id="usage"></div>
+    </div>
+    <form class="ask u-mt-28" id="homeAsk">
+      <label class="sr" for="homeQ">問一個備課問題</label>
+      <input id="homeQ" autocomplete="off" placeholder="問一個備課問題，例如：一節課能讀完的人權文學短篇有哪些？">
+      <button class="go" type="submit" aria-label="送出提問">→</button>
+    </form>
+    <div class="sugg" id="sugg"></div>
+    <div class="wgrid">
+      <div class="stack">
+        <div class="card"><h3>最近的探索 <button class="r link muted u-fs-13 u-fw-400" type="button" data-nav="explore">全部紀錄</button></h3><div class="list" id="recent"></div></div>
+        <div class="card"><h3>我的教案 <button class="r btn btn--line u-h-34 u-fs-13 u-p-0-12" type="button" data-nav="plans">管理教案</button></h3><div class="list" id="plansMini"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>三步上手 <small id="ckN"></small></h3><div class="ck" id="ck"></div></div>
+        <div class="card"><h3>教學成果</h3><p class="u-fs-14-5 u-lh-1-75" id="resultTxt"></p><div class="note u-mt-14">最少只要一份教案，或 200 字左右的教學心得。照片與學生作品為選填。</div></div>
+        <div class="card"><h3>需要幫忙</h3><p class="muted u-fs-14 u-lh-1-8">平日 24 小時內回覆。<br>回答有誤、出處打不開，可以在回答下方按「回報」。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 知識探索 -->
+  <section class="view" id="v-explore" aria-labelledby="xTitle">
+    <div class="xapp" id="xapp">
+      <aside class="xside" aria-label="探索紀錄">
+        <button class="btn btn--ink" type="button" id="newX">＋ 新的探索</button>
+        <div class="xh">探索紀錄</div>
+        <div class="xhist" id="xhist"></div>
+      </aside>
+      <div>
+        <div class="xmhist" id="xmhist" aria-label="探索紀錄"></div>
+        <div class="xbar"><h2 id="xTitle">新的探索</h2><span id="xChips" class="u-flex u-gap-6 u-wrap"></span><button class="btn btn--line u-h-38 u-fs-13-5" type="button" id="toPlan">轉成教案</button></div>
+        <div class="thread" id="thread"></div>
+        <div class="xstart" id="xstart">
+          <p class="lead u-m-0">挑一本書和一種提問方式，或直接在下方打字提問。</p>
+          <div class="note u-fs-13">原型以固定示範資料回答：會從你的文字找出書名和最接近的提問方式。正式平台會依館藏與授權資料即時生成。</div>
+        </div>
+        <form class="composer" id="composer">
+          <div class="row"><label class="sr" for="xBook">選一本書</label><select id="xBook"></select><div class="qk" id="qk" aria-label="提問方式"></div></div>
+          <div class="ask u-shadow-none u-border-line u-p-4-4-4-14"><label class="sr" for="xQ">接著問</label><input id="xQ" autocomplete="off" placeholder="接著問，例如：這本書可以和哪些作品對讀？"><button class="go" type="submit" aria-label="送出提問">→</button></div>
+          <small>回答只來自館藏與授權作品。提問時請勿輸入學生個資。</small>
+        </form>
+      </div>
+      <aside class="xsrc" id="xsrc" aria-label="來源">
+        <div class="lb">來源</div>
+        <div class="panel" id="srcPanel"><p class="empty u-p-0">點回答裡的畫線或來源卡，這裡會顯示出處與授權等級。</p></div>
+        <div class="note u-mt-12 u-fs-12-5">L1 館藏開放：可查閱全文並引用。<br>L2 授權引用：只提供授權範圍內的節錄，限核准教師。</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 我的教案 -->
+  <section class="view" id="v-plans" aria-labelledby="pTitle">
+    <h1 class="h1 u-mb-22" id="pTitle">我的教案</h1>
+    <div class="pgrid">
+      <aside class="stack">
+        <div class="card"><h3>教案列表</h3><div class="list" id="planList"></div></div>
+        <form class="card form u-gap-12" id="newPlan"><h3 class="u-m-0">新增教案</h3><label class="sr" for="npBook">選一本書</label><select id="npBook" class="in"></select><button class="btn btn--line" type="submit">以這本書建立教案</button></form>
+      </aside>
+      <div id="planEd"></div>
+    </div>
+  </section>
+
+  <!-- 帳號 -->
+  <section class="view" id="v-account" aria-labelledby="acTitle">
+    <h1 class="h1 u-mb-22" id="acTitle">我的帳號</h1>
+    <div class="wgrid u-mt-0">
+      <div class="stack">
+        <div class="card"><h3>基本資料</h3><dl class="dl" id="profile"></dl><div class="u-mt-18 u-pt-16 u-bt-line u-flex u-items-center u-gap-12 u-wrap"><button class="btn btn--line" type="button" data-logout>登出</button><span class="u-fs-13 u-c-muted">在公用電腦使用後，記得登出。</span></div></div>
+        <div class="card"><h3>使用期間</h3><div id="usage2"></div><div class="u-flex u-gap-10 u-wrap u-mt-16"><button class="btn btn--line" type="button" id="extend">申請展延</button></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>教學成果上傳</h3><p class="u-fs-14-5 u-lh-1-75" id="resultTxt2"></p><button class="btn btn--line u-mt-14" type="button" id="uploadBtn" disabled>使用期間結束後開放上傳</button></div>
+        <div class="proto"><span class="k">原型設定</span><p>登出後可以從「教師登入」用同一個信箱再登入。清除原型資料會刪掉這台瀏覽器裡的帳號、探索紀錄與教案。</p>
+          <div class="u-flex u-gap-10 u-wrap"><button class="btn btn--line" type="button" id="reset">清除原型資料</button></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<nav class="dock" aria-label="行動版導覽">
+  <span class="dock__prog" aria-hidden="true"></span>
+  <span class="dock__bub" aria-hidden="true"></span>
+  <a href="./index.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg></span><span>首頁</span></a>
+  <a href="#home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span>工作台</span></a>
+  <a href="#explore"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></span><span>探索</span></a>
+  <a href="#plans"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>教案</span></a>
+  <a href="#account"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span>帳號</span></a>
+</nav>
+
+<script src="./js/demo-data.js?v=20261204-01"></script>
+<script src="./js/site.js?v=20261204-01"></script>
+<script src="./js/app.js?v=20261204-01"></script>
+</body>
+</html>

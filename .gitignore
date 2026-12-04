@@ -86,3 +86,9 @@ yarn-error.log
 /css/style.css
 
 CLAUDE.local.md
+
+# Windows 縮圖快取
+Thumbs.db
+
+# 本機開發素材（截圖、比對頁），不進版控也不部署
+/_dev/

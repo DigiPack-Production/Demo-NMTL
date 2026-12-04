@@ -1,0 +1,56 @@
+/*
+ * 版面微調 utility（result / app / apply / login 共用）
+ * 取代原本寫在 HTML 與 JS 模板裡的 style 屬性：CSP 的 style-src 未放行 'unsafe-inline'，inline style 會被瀏覽器擋掉。
+ * 一律加 !important，是為了保留 inline style 原本「蓋過所有選擇器」的優先權，避免換成 class 後輸給既有規則而走樣。
+ * JS 若需動態改這些屬性，請改切換 class，不要寫 el.style（會輸給 !important）。
+ */
+.u-m-0{margin:0!important}
+.u-mt-0{margin-top:0!important}
+.u-mt-4{margin-top:4px!important}
+.u-mt-10{margin-top:10px!important}
+.u-mt-12{margin-top:12px!important}
+.u-mt-14{margin-top:14px!important}
+.u-mt-16{margin-top:16px!important}
+.u-mt-18{margin-top:18px!important}
+.u-mt-20{margin-top:20px!important}
+.u-mt-22{margin-top:22px!important}
+.u-mt-24{margin-top:24px!important}
+.u-mt-28{margin-top:28px!important}
+.u-mb-12{margin-bottom:12px!important}
+.u-mb-16{margin-bottom:16px!important}
+.u-mb-18{margin-bottom:18px!important}
+.u-mb-22{margin-bottom:22px!important}
+.u-ml-auto{margin-left:auto!important}
+.u-p-0{padding:0!important}
+.u-p-0-12{padding:0 12px!important}
+.u-p-4-4-4-14{padding:4px 4px 4px 14px!important}
+.u-pt-16{padding-top:16px!important}
+.u-fs-12-5{font-size:12.5px!important}
+.u-fs-13{font-size:13px!important}
+.u-fs-13-5{font-size:13.5px!important}
+.u-fs-14{font-size:14px!important}
+.u-fs-14-5{font-size:14.5px!important}
+.u-fs-15{font-size:15px!important}
+.u-lh-1-75{line-height:1.75!important}
+.u-lh-1-8{line-height:1.8!important}
+.u-fw-400{font-weight:400!important}
+.u-fw-500{font-weight:500!important}
+.u-fw-600{font-weight:600!important}
+.u-c-muted{color:var(--muted)!important}
+.u-flex{display:flex!important}
+.u-grid{display:grid!important}
+.u-wrap{flex-wrap:wrap!important}
+.u-items-center{align-items:center!important}
+.u-items-baseline{align-items:baseline!important}
+.u-self-center{align-self:center!important}
+.u-justify-center{justify-content:center!important}
+.u-justify-between{justify-content:space-between!important}
+.u-gap-6{gap:6px!important}
+.u-gap-10{gap:10px!important}
+.u-gap-12{gap:12px!important}
+.u-gap-10-18{gap:10px 18px!important}
+.u-h-34{height:34px!important}
+.u-h-38{height:38px!important}
+.u-bt-line{border-top:1px solid var(--line)!important}
+.u-border-line{border-color:var(--line)!important}
+.u-shadow-none{box-shadow:none!important}

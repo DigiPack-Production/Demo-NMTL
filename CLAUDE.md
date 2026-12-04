@@ -20,7 +20,7 @@
 
 ### 靜態資源快取版本號（改版必做）
 
-`index.html` 引用的 `css/style.css`、`js/ga.js`、`js/main.js` 都帶有 `?v=YYYYMMDD-NN` 版本參數，用於快取破壞。`YYYYMMDD` 為發布當日日期，`NN` 是當日發布流水號，從 `01` 開始遞增（當日第一次發布為 `-01`，第二次為 `-02`，依此類推）：
+各頁面（`index.html`、`result.html` 等）引用的 `css/`、`js/` 檔案（如 `css/style.css`、`css/site.css`、`js/main.js`）都帶有 `?v=YYYYMMDD-NN` 版本參數，用於快取破壞。`YYYYMMDD` 為發布當日日期，`NN` 是當日發布流水號，從 `01` 開始遞增（當日第一次發布為 `-01`，第二次為 `-02`，依此類推）：
 
 ```html
 <link rel="stylesheet" href="./css/style.css?v=YYYYMMDD-NN" />
@@ -28,7 +28,7 @@
 <script src="./js/main.js?v=YYYYMMDD-NN" defer></script>
 ```
 
-**只要 `src/tailwind.css`、`css/style.css` 或 `js/` 底下任一檔案有異動，發布前務必將這三處的 `?v=` 同步更新為當日日期與下一個流水號。** 同一天多次發布時，流水號必須遞增，避免 `immutable` 快取因版本號重複而繼續提供舊檔。
+**只要 `src/tailwind.css` 或 `css/`、`js/` 底下任一檔案有異動，發布前務必將所有頁面中這些引用的 `?v=` 同步更新為當日日期與下一個流水號（可用 `grep -n "?v=" *.html` 列出全部）。** 同一天多次發布時，流水號必須遞增，避免 `immutable` 快取因版本號重複而繼續提供舊檔。
 
 原因：正式站 nginx 對 `.css` / `.js` 設定了 `Cache-Control: public, max-age=31536000, immutable`（一年、不重新驗證），版本號沒更新使用者就會一直拿到舊檔。LINE、Facebook 等 App 內建瀏覽器有獨立於系統瀏覽器的快取，且比一般瀏覽器更難清除，這個問題在它們身上最嚴重——曾發生 Tailwind 新增的 utility 因舊 CSS 未更新而未生效、導致圖示爆版的實際案例。
 

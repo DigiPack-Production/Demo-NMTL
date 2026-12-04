@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <title>臺灣文學知識平台｜結果頁原型 v3</title>
+  <meta name="description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 結果頁介面原型：完整回答、來源檢視、轉成教案" />
+  <meta name="author" content="" />
+  <meta property="og:site_name" content="臺灣文學 AI 輔助備課知識平台" />
+  <meta property="og:title" content="臺灣文學知識平台｜結果頁原型 v3" />
+  <meta property="og:image" content="" />
+  <meta property="og:image:alt" content="" />
+  <meta property="og:description" content="國立臺灣文學館 臺灣文學 AI 輔助備課知識平台 結果頁介面原型：完整回答、來源檢視、轉成教案" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/site.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/result.css?v=20261204-01" />
+  <link rel="stylesheet" href="./css/utils.css?v=20261204-01" />
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="臺灣文學 AI 輔助備課知識平台 首頁"><img src="./images/figma/island_ink.svg" alt=""><span><b>臺灣文學</b><small>AI輔助備課知識平台</small></span></a>
+    <nav aria-label="主導覽"><a href="./index.html#intro">平台簡介</a><a href="./index.html#start">怎麼開始</a><a href="./index.html#demo" class="on">教學應用模擬</a></nav>
+    <span class="sp"></span>
+    <a class="login" href="./index.html#start">教師登入/註冊</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================ 頁頭 ============================ -->
+<section class="rhead" id="head" aria-labelledby="bookTitle">
+  <div class="wrap">
+    <nav class="crumb" aria-label="麵包屑"><a href="./index.html">首頁</a><span>／</span><a href="./index.html#demo">教學應用模擬</a><span>／</span><span id="crumbBook"></span></nav>
+    <div class="book">
+      <div class="book__cv"><img id="bookImg" src="" alt=""></div>
+      <div>
+        <div class="book__kick" id="bookKick"></div>
+        <h1 class="ttl" id="bookTitle"></h1>
+        <div class="by" id="bookBy"></div>
+        <p class="desc" id="bookDesc"></p>
+        <div class="tags" id="bookTags"></div>
+      </div>
+      <div class="book__side">
+        <span class="pill" id="bookIssue"></span>
+        <label class="swap">換一本書<select id="bookSel" aria-label="換一本書"></select></label>
+        <p class="note">這是模擬結果頁，內容為固定示範資料。正式平台會依館藏與授權資料即時生成，並保留每次提問紀錄。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 回答＋來源 ============================ -->
+<section class="rmain" id="answerSec" aria-labelledby="ansTitle">
+  <div class="wrap">
+    <h2 class="sr" id="ansTitle">回答</h2>
+    <div class="rgrid">
+      <aside class="qside" aria-label="提問方式">
+        <div class="lb">建議提問方式</div>
+        <div class="qlist" id="qlist" role="group" aria-label="建議提問方式"></div>
+        <p class="note">正式平台也可以直接打字提問；與臺灣文學無關的問題會引導回主題。</p>
+      </aside>
+      <div>
+        <article class="answer" id="answer" aria-live="polite" aria-label="回答"></article>
+        <div class="next">
+          <a class="btn btn--ink" href="#plan">轉成教案 ↓</a>
+          <a class="btn btn--line" href="./index.html#themes">回首頁換一本書</a>
+        </div>
+      </div>
+      <aside class="sside" id="sourcesSec" aria-label="來源檢視">
+        <div class="lb">來源檢視</div>
+        <div class="panel" id="srcPanel"></div>
+        <p class="note">點回答裡的畫線或來源卡，這裡會換成對應的來源。原文依授權等級呈現，平台不會顯示授權範圍以外的內容。</p>
+        <div class="rel">
+          <div class="lb" id="relLb">同主題的書</div>
+          <div class="rel__row" id="relRow"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 轉成教案 ============================ -->
+<section class="rplan" id="plan" aria-labelledby="planTitle">
+  <div class="wrap">
+    <div class="rplan__head">
+      <h2 class="ttl" id="planTitle">轉成教案</h2>
+      <p>選學制和節數，平台把上面的回答整理成可以編修的教案架構。每一列都標示內容來自館藏，還是 AI 的教學建議。</p>
+    </div>
+    <div class="pgrid">
+      <form class="pform" id="pform" aria-label="教案條件">
+        <fieldset><legend>教學對象</legend>
+          <div class="seg">
+            <label><input type="radio" name="lv" value="jh"><span>國中</span></label>
+            <label><input type="radio" name="lv" value="sh" checked><span>高中</span></label>
+            <label><input type="radio" name="lv" value="uni"><span>大專</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>節數（每節 50 分鐘）</legend>
+          <div class="seg">
+            <label><input type="radio" name="pd" value="1"><span>1 節</span></label>
+            <label><input type="radio" name="pd" value="2" checked><span>2 節</span></label>
+            <label><input type="radio" name="pd" value="3"><span>3 節</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>對應主題與課綱議題</legend>
+          <div class="fixed" id="fixedTags"></div>
+        </fieldset>
+        <button class="btn btn--ink" type="submit">生成教案架構</button>
+      </form>
+      <div>
+        <article class="plan" id="planOut" aria-live="polite" aria-label="教案草稿"></article>
+        <div class="note legend"><span class="tag tag--src">館藏依據</span><span>內容來自館藏或授權資料，可查出處。</span><span class="tag tag--ai">AI 建議</span><span>教學方法與活動設計，由 AI 產生，請依班級調整。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <h2 class="sub-ttl" id="ctaTitle">想用自己的問題試試看？</h2>
+    <p>申請教師帳號後，可以自由提問、查看出處、生成並匯出教案。</p>
+    <a class="btn btn--sun" href="./apply.html">馬上申請帳號</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="big">臺灣文學<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M23.68 0h.64l.4 11.1a12 12 0 0 0 12 12.16L48 23.68v.64l-11.27.42a12 12 0 0 0-12 12.16L24.32 48h-.64l-.4-11.1a12 12 0 0 0-12-12.16L0 24.32v-.64l11.27-.42a12 12 0 0 0 12-12.16z"/></svg>知識平台</div>
+      <p>國立臺灣文學館<br>70041 臺南市中西區中正路 1 號</p>
+      <p class="fine">回答只檢索館藏與授權資料並標示出處；生成內容一律標示由 AI 產生；資料存放於臺灣，授權作品不用於外部模型訓練。</p>
+      <img class="logo" src="./images/brand/img_logo_nmtl_bk.png" alt="國立臺灣文學館 館徽">
+    </div>
+    <div><h5>平台</h5><a href="./index.html#themes">精選主題</a><a href="./index.html#demo">知識探索</a><a href="#plan">教學應用</a><a href="./apply.html">教師帳號申請</a></div>
+    <div><h5>說明</h5><a href="./index.html#demo">AI 使用說明</a><a href="#top">隱私權與資安政策</a><a href="#top">無障礙聲明</a><a href="#top">問題回饋</a></div>
+    <div class="legal"><span>© 國立臺灣文學館｜介面示意原型，內容以實際建置為準</span><button class="motion-btn" type="button" data-motion-toggle aria-pressed="false"><i></i><span>動態效果：開啟</span></button><span>建議使用 Edge、Chrome、Firefox、Safari 最新版本瀏覽</span></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="行動版導覽">
+  <span class="dock__prog" aria-hidden="true"></span>
+  <span class="dock__bub" aria-hidden="true"></span>
+  <a href="./index.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg></span><span>首頁</span></a>
+  <a href="#head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"/><path d="M8 8h6"/></svg></span><span>這本書</span></a>
+  <a href="#answerSec"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></span><span>回答</span></a>
+  <a href="#plan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>教案</span></a>
+  <a href="./index.html#start"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span>申請</span></a>
+</nav>
+
+<script src="./js/demo-data.js?v=20261204-01"></script>
+<script src="./js/site.js?v=20261204-01"></script>
+<script src="./js/result.js?v=20261204-01"></script>
+</body>
+</html>
